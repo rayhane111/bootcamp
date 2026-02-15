@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Patient App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">patient+ </div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Dashboard</a></li>
+
+      </ul>
+      <div class="user-profile">
+        <div class="user-avatar">AD</div>
+        <div>
+          <div style="font-weight: 500; font-size: 0.875rem;" id="nav-username">Admin User</div>
+          <div class="logout-link" onclick="logout()">Logout</div>
+        </div>
+      </div>
+    </aside>
+
+
+    <main class="main-content">
+      <div class="top-bar">
+        <h2>Dashboard Overview</h2>
+        <button class="btn-primary" onclick="openModal('add-modal')">
+          <span>+</span> Add Patient
+        </button>
+      </div>
+      <div class="stats-container">
+        <div class="stat-card">
+          <h3>Total Patients</h3>
+          <p class="value" id="stat-total">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Active Patients</h3>
+          <p class="value" id="stat-active" style="color: var(--success-color);">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Inactive</h3>
+          <p class="value" id="stat-pending" style="color: var(--warning-color);">0</p>
+        </div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <canvas id="genderChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <canvas id="ageChart"></canvas>
+        </div>
+      </div>
+      <div class="filters-bar">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search by name..." onkeyup="filterPatients()">
+        </div>
+        <select id="filter-status" onchange="filterPatients()" style="max-width: 150px;">
+          <option value="">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patient-table-body">
+
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+
+  <div id="add-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('add-modal')">&times;</span>
+      <h2 id="modal-title" style="margin-bottom: 1.5rem;">Add New Patient</h2>
+      <form id="patient-form" onsubmit="handleFormSubmit(event)">
+        <input type="hidden" id="patient-id">
+        <div class="form-grid">
+          <div>
+            <label>Full Name</label>
+            <input id="p-name" required>
+          </div>
+          <div>
+            <label>Age</label>
+            <input id="p-age" type="number" required>
+          </div>
+          <div>
+            <label>Phone</label>
+            <input id="p-phone">
+          </div>
+          <div>
+            <label>Sex</label>
+            <select id="p-sex">
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+            </select>
+          </div>
+          <div class="full-width">
+            <label>Address</label>
+            <input id="p-address">
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="p-status">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="full-width">
+            <label>Medical Notes</label>
+            <input id="p-notes" placeholder="Optional notes">
+          </div>
+          <div class="full-width">
+            <label style="color: #88130f; font-weight: bold;">Confirm with Password</label>
+            <input id="p-password" type="password" required placeholder="Enter your login password">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Save Patient</button>
+      </form>
+    </div>
+  </div>
+  <div id="view-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('view-modal')">&times;</span>
+      <h2 style="margin-bottom: 1.5rem;">Patient Details</h2>
+      <div id="patient-details"></div>
+    </div>
+  </div>
+  </div>
+
+  <div id="delete-modal" class="modal">
+    <div class="modal-content" style="max-width: 400px; text-align: center;">
+      <span class="close-modal" onclick="closeModal('delete-modal')">&times;</span>
+      <h2 style="color: #a01b16; margin-bottom: 1rem;">Confirm Deletion</h2>
+      <p style="margin-bottom: 1rem;">Please enter your password to confirm deletion.</p>
+      <input type="hidden" id="delete-patient-id">
+      <div style="margin-bottom: 1.5rem;">
+        <input id="delete-password" type="password" placeholder="Your Password"
+          style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+      </div>
+      <button class="btn-primary" onclick="confirmDelete()"
+        style="background: #d9534f; width: 100%; justify-content: center;">Delete Patient</button>
+    </div>
+  </div>
+
+  <script src="patient.js"></script>
+  <script>
+    function logout() {
+
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+
+</html>
